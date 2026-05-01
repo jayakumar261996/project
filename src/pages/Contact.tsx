@@ -1,22 +1,12 @@
-import { useState } from "react";
 import { siteData } from "../config/siteData";
 import PageHeader from "../components/common/PageHeader";
 import Section, { SectionTitle } from "../components/common/Section";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { CheckCircle } from "lucide-react";
 
 export default function Contact() {
   const { contact } = siteData;
-  const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
 
   return (
     <>
