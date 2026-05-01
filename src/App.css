@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0f;
+  --bg-rgb: 10, 10, 15;
+  --surface: #0d0d18;
+  --surface-alt: #07070c;
+  --accent: #c9a84c;
+  --accent-soft: #f0d080;
+  --accent-rgb: 201, 168, 76;
+  --text: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --text-subtle: rgba(255, 255, 255, 0.3);
+  --border: rgba(255, 255, 255, 0.05);
+  --border-accent: rgba(var(--accent-rgb), 0.2);
+  --border-accent-soft: rgba(var(--accent-rgb), 0.1);
+  --bg-accent-soft: rgba(var(--accent-rgb), 0.05);
+  --bg-accent-strong: rgba(var(--accent-rgb), 0.2);
+  --shadow-soft: rgba(0, 0, 0, 0.25) 0 16px 40px -12px;
+
+  --text-light: #6b6375;
+  --text-h-light: #08060d;
+  --bg-light: #fff;
+  --border-light: #e5e4e7;
+  --code-bg-light: #f4f3ec;
+  --accent-light: #aa3bff;
+  --accent-bg-light: rgba(170, 59, 255, 0.1);
+  --accent-border-light: rgba(170, 59, 255, 0.5);
+  --social-bg-light: rgba(244, 243, 236, 0.5);
+  --shadow-light: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text-light);
+  background: var(--bg-light);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-light: #9ca3af;
+    --text-h-light: #f3f4f6;
+    --bg-light: #16171d;
+    --border-light: #2e303a;
+    --code-bg-light: #1f2028;
+    --accent-light: #c084fc;
+    --accent-bg-light: rgba(192, 132, 252, 0.15);
+    --accent-border-light: rgba(192, 132, 252, 0.5);
+    --social-bg-light: rgba(47, 48, 58, 0.5);
+    --shadow-light: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    font-size: 16px;
+  }
+}
+
+#root {
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h-light);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--code-bg-light);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.text-brand {
+  color: var(--accent);
+}
+
+.text-brand-soft {
+  color: rgba(var(--accent-rgb), 0.6);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-subtle {
+  color: var(--text-subtle);
+}
+
+.bg-primary {
+  background-color: var(--bg);
+}
+
+.bg-surface {
+  background-color: var(--surface);
+}
+
+.bg-surface-alt {
+  background-color: var(--surface-alt);
+}
+
+.bg-accent {
+  background-color: var(--accent);
+}
+
+.bg-accent-soft {
+  background-color: var(--bg-accent-soft);
+}
+
+.bg-accent-strong {
+  background-color: var(--bg-accent-strong);
+}
+
+.border-brand {
+  border-color: var(--border-accent);
+}
+
+.border-brand-soft {
+  border-color: var(--border-accent-soft);
+}
+
+.border-default {
+  border-color: var(--border);
+}
+
+.btn-brand {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+.btn-brand:hover {
+  background-color: var(--accent-soft);
+}
+
+.btn-surface {
+  background-color: var(--surface);
+  border-color: var(--border-accent-soft);
+}
+
+.btn-surface:hover {
+  background-color: var(--surface-alt);
+}
